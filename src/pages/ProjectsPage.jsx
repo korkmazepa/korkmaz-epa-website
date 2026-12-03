@@ -286,33 +286,10 @@ const ProjectsPage = () => {
                 <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
                     <Link
                         to="/projects/all"
-                        style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: '12px',
-                            padding: '18px 48px',
-                            background: 'linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)',
-                            color: 'white',
-                            fontSize: '1.125rem',
-                            fontWeight: '800',
-                            borderRadius: '16px',
-                            textDecoration: 'none',
-                            boxShadow: '0 10px 40px -10px rgba(13, 148, 136, 0.4)',
-                            transition: 'all 0.3s ease',
-                            textTransform: 'uppercase',
-                            letterSpacing: '0.05em'
-                        }}
-                        onMouseOver={(e) => {
-                            e.currentTarget.style.transform = 'translateY(-3px)';
-                            e.currentTarget.style.boxShadow = '0 20px 50px -10px rgba(13, 148, 136, 0.5)';
-                        }}
-                        onMouseOut={(e) => {
-                            e.currentTarget.style.transform = 'translateY(0)';
-                            e.currentTarget.style.boxShadow = '0 10px 40px -10px rgba(13, 148, 136, 0.4)';
-                        }}
+                        className="group inline-flex items-center gap-3 px-8 py-4 bg-teal-600 hover:bg-teal-500 text-white text-base font-semibold rounded-xl shadow-lg shadow-black/25 transition-colors duration-200 tracking-wide"
                     >
-                        {t('projects.otherProjects')}
-                        <svg style={{ width: '24px', height: '24px' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <span>{t('projects.otherProjects')}</span>
+                        <svg className="w-5 h-5 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                         </svg>
                     </Link>

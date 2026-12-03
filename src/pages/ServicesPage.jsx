@@ -1,8 +1,19 @@
 import { motion } from 'framer-motion';
 import { useInView } from 'react-intersection-observer';
 import { services } from '../data';
+import { useLanguage } from '../context/LanguageContext';
+
+const serviceKeys = [
+    { title: 'services.residential', desc: 'services.residentialDesc', features: 'services.residentialFeatures' },
+    { title: 'services.commercial', desc: 'services.commercialDesc', features: 'services.commercialFeatures' },
+    { title: 'services.urbanRenewal', desc: 'services.urbanRenewalDesc', features: 'services.urbanRenewalFeatures' },
+    { title: 'services.contracting', desc: 'services.contractingDesc', features: 'services.contractingFeatures' },
+    { title: 'services.renovation', desc: 'services.renovationDesc', features: 'services.renovationFeatures' },
+    { title: 'services.roofing', desc: 'services.roofingDesc', features: 'services.roofingFeatures' },
+];
 
 const ServicesPage = () => {
+    const { t } = useLanguage();
     const [ref, inView] = useInView({
         triggerOnce: true,
         threshold: 0.1,
@@ -11,117 +22,83 @@ const ServicesPage = () => {
     return (
         <div className="min-h-screen bg-gray-900 transition-colors duration-300">
             {/* Hero Section */}
-            <section
-                className="pb-16 lg:pb-24 bg-gradient-to-b from-gray-800 to-gray-900"
-                style={{ paddingTop: '160px' }}
-            >
-                <div style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingLeft: '16px',
-                    paddingRight: '16px'
-                }}>
+            <section className="pt-36 pb-14 lg:pt-40 lg:pb-16 bg-gradient-to-b from-gray-800/80 to-gray-900">
+                <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        style={{
-                            textAlign: 'center',
-                            width: '100%',
-                            maxWidth: '100%'
-                        }}
-                        className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-white font-[family-name:var(--font-family-heading)] mb-6"
+                        transition={{ duration: 0.5 }}
+                        className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white font-[family-name:var(--font-family-heading)] mb-5"
                     >
-                        Faaliyet ve Uzmanlık Alanlarımız
+                        {t('services.pageTitle')}
                     </motion.h1>
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        style={{
-                            maxWidth: '42rem',
-                            textAlign: 'center',
-                            width: '100%'
-                        }}
-                        className="text-gray-400 text-lg leading-relaxed"
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
                     >
-                        Kapsamlı hizmet yelpazemizle inşaat sektöründeki tüm ihtiyaçlarınıza profesyonel çözümler sunuyoruz.
+                        {t('services.pageDescription')}
                     </motion.p>
                 </div>
             </section>
 
-            {/* Smooth transition gradient */}
-            <div
-                className="h-20 -mt-10 relative z-10"
-                style={{
-                    background: 'linear-gradient(to bottom, transparent 0%, rgba(17,24,39,0.5) 50%, transparent 100%)'
-                }}
-            />
-
             {/* Services Grid */}
-            <section ref={ref} className="py-24 -mt-10" style={{ paddingBottom: '120px' }}>
-                <div style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingLeft: '16px',
-                    paddingRight: '16px'
-                }}>
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl w-full">
-                        {services.map((service, index) => (
-                            <motion.div
-                                key={service.title}
-                                initial={{ opacity: 0, y: 30 }}
-                                animate={inView ? { opacity: 1, y: 0 } : {}}
-                                transition={{ duration: 0.6, delay: index * 0.1 }}
-                                className="group relative bg-gray-800 border border-gray-700 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 hover:border-teal-600 flex flex-col card-hover"
-                            >
-                                {/* Image */}
-                                <div className="relative h-48 overflow-hidden">
-                                    <img
-                                        src={service.image}
-                                        alt={service.title}
-                                        loading="lazy"
-                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-gray-800 to-transparent opacity-60" />
-                                    {/* Icon overlay */}
-                                    <div className="absolute bottom-4 left-4 w-12 h-12 bg-teal-600/90 rounded-xl flex items-center justify-center text-white shadow-lg">
-                                        {service.icon}
+            <section ref={ref} className="py-12 lg:py-16 pb-24">
+                <div className="max-w-7xl mx-auto px-5 sm:px-8">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                        {services.map((service, index) => {
+                            const keys = serviceKeys[index];
+                            const featureList = keys && Array.isArray(t(keys.features)) ? t(keys.features) : service.features;
+                            const title = keys ? t(keys.title) : service.title;
+                            const description = keys ? t(keys.desc) : service.description;
+
+                            return (
+                                <motion.div
+                                    key={service.title}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={inView ? { opacity: 1, y: 0 } : {}}
+                                    transition={{ duration: 0.45, delay: index * 0.06 }}
+                                    className="group relative bg-gray-800/75 border border-white/10 rounded-xl overflow-hidden hover:border-teal-500/40 flex flex-col card-hover"
+                                >
+                                    {/* Image */}
+                                    <div className="relative h-52 overflow-hidden">
+                                        <img
+                                            src={service.image}
+                                            alt={title}
+                                            loading="lazy"
+                                            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent" />
+                                        <div className="absolute bottom-4 left-4 w-11 h-11 bg-gray-900/85 border border-teal-500/30 rounded-lg flex items-center justify-center text-teal-400 shadow-md">
+                                            {service.icon}
+                                        </div>
                                     </div>
-                                </div>
 
-                                {/* Content */}
-                                <div className="p-6 flex flex-col flex-grow">
-                                    {/* Title */}
-                                    <h3 className="text-xl font-bold text-white font-[family-name:var(--font-family-heading)] mb-3 group-hover:text-teal-400 transition-colors">
-                                        {service.title}
-                                    </h3>
+                                    {/* Content */}
+                                    <div className="p-6 flex flex-col flex-grow">
+                                        <h3 className="text-xl font-bold text-white font-[family-name:var(--font-family-heading)] mb-3 group-hover:text-teal-400 transition-colors">
+                                            {title}
+                                        </h3>
 
-                                    {/* Description */}
-                                    <p className="text-gray-400 mb-6 leading-relaxed flex-grow">
-                                        {service.description}
-                                    </p>
+                                        <p className="text-gray-400 text-sm sm:text-base mb-6 leading-relaxed flex-grow">
+                                            {description}
+                                        </p>
 
-                                    {/* Features */}
-                                    <ul className="space-y-2 mt-auto">
-                                        {service.features.map((feature) => (
-                                            <li key={feature} className="flex items-center text-sm text-gray-400">
-                                                <svg className="w-4 h-4 text-teal-500 mr-2" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                                                </svg>
-                                                {feature}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-                            </motion.div>
-                        ))}
+                                        <ul className="space-y-2.5 mt-auto pt-4 border-t border-white/5">
+                                            {featureList.map((feature) => (
+                                                <li key={feature} className="flex items-start text-sm text-gray-300">
+                                                    <svg className="w-4 h-4 text-teal-400 mr-2.5 mt-0.5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                                    </svg>
+                                                    <span>{feature}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </motion.div>
+                            );
+                        })}
                     </div>
                 </div>
             </section>

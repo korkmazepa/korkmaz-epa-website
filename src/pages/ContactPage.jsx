@@ -115,68 +115,31 @@ const ContactPage = () => {
     return (
         <div className="min-h-screen bg-[#0a1929] transition-colors duration-300">
             {/* Hero Section */}
-            <section
-                className="pb-16 lg:pb-24 bg-gradient-to-b from-[#0f172a] to-[#0a1929]"
-                style={{ paddingTop: '160px' }}
-            >
-                <div style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingLeft: '16px',
-                    paddingRight: '16px'
-                }}>
+            <section className="pt-36 pb-14 lg:pt-40 lg:pb-16 bg-gradient-to-b from-[#0f172a] to-[#0a1929]">
+                <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.1 }}
-                        style={{
-                            textAlign: 'center',
-                            width: '100%',
-                            maxWidth: '100%'
-                        }}
-                        className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-wide text-white font-[family-name:var(--font-family-heading)] mb-6"
+                        transition={{ duration: 0.5 }}
+                        className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white font-[family-name:var(--font-family-heading)] mb-5"
                     >
                         {t('contact.pageTitle')}
                     </motion.h1>
                     <motion.p
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        style={{
-                            maxWidth: '42rem',
-                            textAlign: 'center',
-                            width: '100%'
-                        }}
-                        className="text-gray-400 text-lg leading-relaxed"
+                        transition={{ duration: 0.5, delay: 0.1 }}
+                        className="text-gray-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed"
                     >
                         {t('contact.pageDescription')}
                     </motion.p>
                 </div>
             </section>
 
-            {/* Smooth transition gradient */}
-            <div
-                className="h-20 -mt-10 relative z-10"
-                style={{
-                    background: 'linear-gradient(to bottom, transparent 0%, rgba(10, 25, 41, 0.5) 50%, transparent 100%)'
-                }}
-            />
-
             {/* Contact Content */}
-            <section className="py-24 -mt-10" style={{ paddingBottom: '120px' }}>
-                <div style={{
-                    width: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    paddingLeft: '16px',
-                    paddingRight: '16px'
-                }}>
-                    <div className="grid lg:grid-cols-2 gap-16 max-w-7xl w-full">
+            <section className="py-12 lg:py-16 pb-24">
+                <div className="max-w-7xl mx-auto px-5 sm:px-8">
+                    <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
                         {/* Contact Info */}
                         <motion.div
                             initial={{ opacity: 0, x: -50 }}
@@ -258,7 +221,7 @@ const ContactPage = () => {
                                 <motion.div
                                     initial={{ opacity: 0, y: -10 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="mb-6 p-4 bg-[#0a1929]/50 border border-[#d4af37] rounded-xl text-[#d4af37]"
+                                    className="mb-6 p-4 bg-teal-950/70 border border-teal-500/40 rounded-xl text-teal-300 text-sm"
                                 >
                                     {t('contact.successMessage')}
                                 </motion.div>
@@ -276,9 +239,9 @@ const ContactPage = () => {
                             )}
 
                             <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="grid sm:grid-cols-2 gap-8">
+                                <div className="grid sm:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-base font-semibold text-gray-200 mb-3">
+                                        <label className="block text-sm font-semibold text-gray-200 mb-2">
                                             {t('contact.fullName')}
                                         </label>
                                         <input
@@ -287,28 +250,28 @@ const ContactPage = () => {
                                             value={formData.ad_soyad}
                                             onChange={handleChange}
                                             required
-                                            className="w-full px-5 py-4 rounded-2xl border border-gray-700 bg-[#0a1929]/50 text-white text-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all placeholder:text-gray-500"
+                                            className="w-full px-4 py-3.5 rounded-xl border border-gray-700 bg-[#0a1929]/50 text-white text-base focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all placeholder:text-gray-500"
                                             placeholder={t('contact.fullNamePlaceholder')}
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-base font-semibold text-gray-200 mb-3">
+                                        <label className="block text-sm font-semibold text-gray-200 mb-2">
                                             {t('contact.phone')}
                                         </label>
-                                        <div className="flex gap-3">
+                                        <div className="flex gap-2">
                                             {/* Custom Country Code Dropdown */}
-                                            <div className="relative">
+                                            <div className="relative shrink-0">
                                                 <button
                                                     type="button"
                                                     onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                                    className="w-36 px-4 py-4 rounded-2xl border border-gray-700 bg-[#0a1929]/50 text-white text-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all cursor-pointer flex items-center justify-between"
+                                                    className="w-26 px-3 py-3.5 rounded-xl border border-gray-700 bg-[#0a1929]/50 text-white text-base focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all cursor-pointer flex items-center justify-between gap-1.5"
                                                 >
-                                                    <span className="flex items-center gap-2">
-                                                        <img src={selectedCountry.flagUrl} alt="" className="w-6 h-auto rounded-sm" />
-                                                        <span>{selectedCountry.code}</span>
+                                                    <span className="flex items-center gap-1.5">
+                                                        <img src={selectedCountry.flagUrl} alt="" className="w-5 h-auto rounded-sm" />
+                                                        <span className="text-sm font-medium">{selectedCountry.code}</span>
                                                     </span>
                                                     <svg
-                                                        className={`w-4 h-4 text-gray-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
+                                                        className={`w-3.5 h-3.5 text-gray-400 transition-transform ${isDropdownOpen ? 'rotate-180' : ''}`}
                                                         fill="none"
                                                         stroke="currentColor"
                                                         viewBox="0 0 24 24"
@@ -318,7 +281,7 @@ const ContactPage = () => {
                                                 </button>
 
                                                 {isDropdownOpen && (
-                                                    <div className="absolute top-full left-0 mt-2 w-44 bg-[#1e293b] border border-gray-600 rounded-2xl shadow-xl z-50 overflow-hidden">
+                                                    <div className="absolute top-full left-0 mt-2 w-40 bg-[#1e293b] border border-gray-600 rounded-xl shadow-xl z-50 overflow-hidden">
                                                         {countryCodes.map((country) => (
                                                             <button
                                                                 key={country.code}
@@ -327,11 +290,11 @@ const ContactPage = () => {
                                                                     setCountryCode(country.code);
                                                                     setIsDropdownOpen(false);
                                                                 }}
-                                                                className={`w-full px-4 py-3 flex items-center gap-3 hover:bg-gray-700 transition-colors text-left ${countryCode === country.code ? 'bg-[#0a1929] text-[#d4af37]' : 'text-white'
+                                                                className={`w-full px-3.5 py-2.5 flex items-center gap-2.5 hover:bg-gray-700 transition-colors text-left ${countryCode === country.code ? 'bg-[#0a1929] text-teal-400' : 'text-white'
                                                                     }`}
                                                             >
-                                                                <img src={country.flagUrl} alt="" className="w-6 h-auto rounded-sm" />
-                                                                <span className="text-lg">{country.code}</span>
+                                                                <img src={country.flagUrl} alt="" className="w-5 h-auto rounded-sm" />
+                                                                <span className="text-sm">{country.code}</span>
                                                             </button>
                                                         ))}
                                                     </div>
@@ -348,7 +311,7 @@ const ContactPage = () => {
                                                 }}
                                                 required
                                                 maxLength={13}
-                                                className="w-full px-5 py-4 rounded-2xl border border-gray-700 bg-[#0a1929]/50 text-white text-lg focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all placeholder:text-gray-500"
+                                                className="min-w-0 flex-1 px-4 py-3.5 rounded-xl border border-gray-700 bg-[#0a1929]/50 text-white text-base focus:ring-2 focus:ring-[#14b8a6] focus:border-[#14b8a6] transition-all placeholder:text-gray-500"
                                                 placeholder={t('contact.phonePlaceholder')}
                                             />
                                         </div>
@@ -406,31 +369,16 @@ const ContactPage = () => {
                                     />
                                 </div>
 
-                                <motion.button
+                                <button
                                     type="submit"
                                     disabled={isSubmitting}
-                                    whileHover={!isSubmitting ? { scale: 1.03, y: -2 } : {}}
-                                    whileTap={!isSubmitting ? { scale: 0.98 } : {}}
-                                    style={{
-                                        width: '100%',
-                                        padding: '22px 40px',
-                                        background: isSubmitting
-                                            ? 'linear-gradient(135deg, #6b7280 0%, #9ca3af 100%)'
-                                            : 'linear-gradient(135deg, #0d9488 0%, #14b8a6 100%)',
-                                        color: 'white',
-                                        borderRadius: '20px',
-                                        fontWeight: '800',
-                                        fontSize: '1.2rem',
-                                        letterSpacing: '0.5px',
-                                        border: 'none',
-                                        cursor: isSubmitting ? 'not-allowed' : 'pointer',
-                                        boxShadow: isSubmitting
-                                            ? 'none'
-                                            : '0 10px 30px rgba(13, 148, 136, 0.4)'
-                                    }}
+                                    className={`w-full py-4 px-8 rounded-xl font-semibold text-base text-white transition-colors duration-200 ${isSubmitting
+                                        ? 'bg-gray-600 cursor-not-allowed'
+                                        : 'bg-teal-600 hover:bg-teal-500 cursor-pointer shadow-lg shadow-black/25'
+                                        }`}
                                 >
                                     {isSubmitting ? t('contact.sendingButton') : t('contact.submitButton')}
-                                </motion.button>
+                                </button>
                             </form>
                         </motion.div>
                     </div>
