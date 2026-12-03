@@ -64,23 +64,23 @@
   "rewrites": [
     {
       "source": "/about",
-      "destination": "/routes/about.html"
+      "destination": "/routes/about"
     },
     {
       "source": "/projects",
-      "destination": "/routes/projects.html"
+      "destination": "/routes/projects"
     },
     {
       "source": "/projects/all",
-      "destination": "/routes/projects-all.html"
+      "destination": "/routes/projects-all"
     },
     {
       "source": "/services",
-      "destination": "/routes/services.html"
+      "destination": "/routes/services"
     },
     {
       "source": "/contact",
-      "destination": "/routes/contact.html"
+      "destination": "/routes/contact"
     }
   ]
 }
