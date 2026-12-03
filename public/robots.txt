@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /routes/
+
+Sitemap: https://www.korkmazepa.com/sitemap.xml

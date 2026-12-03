@@ -1,8 +1,86 @@
 {
-    "rewrites": [
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
         {
-            "source": "/(.*)",
-            "destination": "/index.html"
+          "type": "host",
+          "value": "www.korkmazepa.com.tr"
         }
-    ]
+      ],
+      "destination": "https://www.korkmazepa.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "korkmazepa.com.tr"
+        }
+      ],
+      "destination": "https://www.korkmazepa.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "korkmazepa.com"
+        }
+      ],
+      "destination": "https://www.korkmazepa.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/kurumsal",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/referanslar",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/referanslar/all",
+      "destination": "/projects/all",
+      "permanent": true
+    },
+    {
+      "source": "/hizmetler",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/iletisim",
+      "destination": "/contact",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/routes/about.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/routes/projects.html"
+    },
+    {
+      "source": "/projects/all",
+      "destination": "/routes/projects-all.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/routes/services.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/routes/contact.html"
+    }
+  ]
 }
